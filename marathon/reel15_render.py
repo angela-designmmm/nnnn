@@ -1,5 +1,5 @@
 """Reel #15 backing video (talking head will be keyed in at the bottom).
-Hook: «Ты давно хочешь смотреть фильмы в оригинале. Вот что тебе на самом деле мешает»
+Hook: «Хочешь начать смотреть фильмы на английском? Этот рилс для тебя — сохраняй»\nThen 3 tips (badges 1/2/3) and the marathon offer.
 All visual content lives in the upper part of the frame (y 240..1080).
 
 Usage: python3 reel15_render.py <screen_recording.mov> <out.mp4>
@@ -278,35 +278,55 @@ def cta(fr, rel):
         layer.alpha_composite(box, (int((W - box.width) / 2), int(930 - box.height / 2 + 20 * (1 - e))))
     fr.alpha_composite(layer)
 
+# ---------------- point number badge ----------------
+F_BADGE = F("InterDisplay-ExtraBold.otf", 66)
+def draw_badge(fr, num, rel):
+    e = ease_back(rel / 0.3) if rel < 0.3 else 1
+    if e <= 0: return
+    r = 50; b = Image.new("RGBA", (2 * r + 40, 2 * r + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
+    d.ellipse([20, 24, 20 + 2 * r, 24 + 2 * r], fill=(0, 0, 0, 90))
+    b = b.filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(b)
+    d.ellipse([20, 20, 20 + 2 * r, 20 + 2 * r], fill=ACCENT)
+    tx = str(num); bb = d.textbbox((0, 0), tx, font=F_BADGE)
+    d.text((20 + r - (bb[0] + bb[2]) / 2, 20 + r - (bb[1] + bb[3]) / 2), tx, font=F_BADGE, fill=INK)
+    sz = max(1, int(b.width * e))
+    b = b.resize((sz, sz), Image.BICUBIC)
+    fr.alpha_composite(b, (int(110 - sz / 2), int(275 - sz / 2)))
+
 # ---------------- timeline ----------------
 PLAYER1 = (158, 148, 984, 552)
 PLAYER2 = (158, 214, 984, 552)
 GAPS = (120, 140, 940, 500)
 DICT = (566, 0, 618, 790)
 QUIZ = (158, 160, 984, 552)
-HOOK = "Ты давно хочешь смотреть фильмы в оригинале. Вот что тебе на самом деле мешает"
+HOOK = "Хочешь начать смотреть фильмы на английском? Этот рилс для тебя — сохраняй 📌"
 
-MONTAGE = ["mu_gate", "madagascar_beach", "monsters_door", "scooby_van",
-           "yesman_poster", "madagascar_zoo", "mu_bunkbed", "scooby_house", "scooby_green"]
-SEGS = [
+MONTAGE = ["mu_gate", "madagascar_beach", "monsters_door", "scooby_van", "yesman_poster",
+           "madagascar_zoo", "mu_bunkbed", "scooby_house", "madagascar_orange", "scooby_green"]
+SEGS = [  # (dur, kind, data, flash, badge)
     # hook: fast poster montage, 0.4 s per poster
-    *[(0.4, "full", (m, ((-1) ** i * 0.6, 0.4)), True) for i, m in enumerate(MONTAGE)],
-    (3.0, "rec", ("monsters_door", 0.3, PLAYER1, None), False),       # «обычно мы ждём…»
-    (1.5, "full", ("madagascar_zoo", (0.8, 0)), True),                # «…пока смотришь в озвучке»
-    (1.5, "still", ("yesman_poster", "yesman_jump"), False),
-    (3.5, "rec", ("mu_bunkbed", 86.2, PLAYER2, None), False),        # «это отдельный навык…»
-    (1.8, "full", ("mu_gate", (0, 0.6)), True),                       # «…можно уже с A2–B1»
-    (2.2, "rec", ("madagascar_beach", 89.7, PLAYER2, None), False),   # «…смотреть по сценам»
-    (0.8, "poster", ("alf", "Alf", "B1+"), True),                     # «выбираешь фильм под свой уровень»
-    (0.8, "poster", ("monsters_door", "Monsters Inc.", "B1+"), True),
-    (0.8, "poster", ("madagascar_orange", "Madagascar", "B1+"), True),
-    (0.8, "poster", ("yesman_poster", "Yes Man", "B1+"), True),
-    (0.8, "poster", ("scooby_green", "Scooby-Doo", "A2+"), True),
-    (1.8, "films", ("scooby_van",), False),
-    (2.8, "rec", ("madagascar_orange", 52.6, GAPS, None), False),     # «…делаешь задания»
-    (2.6, "rec", ("scooby_van", 12.6, DICT, 1.3), False),             # «…в свой словарик»
-    (3.6, "rec", ("madagascar_beach", 126.8, QUIZ, None), False),     # «всё в своём темпе…»
-    (10.0, "cta", None, False),
+    *[(0.4, "full", (m, ((-1) ** i * 0.6, 0.4)), True, None) for i, m in enumerate(MONTAGE)],
+    # 1. ментальное усилие: не переводить каждое слово
+    (3.5, "rec", ("monsters_door", 0.3, PLAYER1, None), False, 1),
+    (1.5, "full", ("madagascar_zoo", (0.8, 0)), True, 1),
+    (2.0, "rec", ("scooby_van", 12.6, DICT, 1.3), False, 1),
+    # 2. фильм, который уже смотрела на русском
+    (0.8, "poster", ("alf", "Alf", "B1+"), True, 2),
+    (0.8, "poster", ("monsters_door", "Monsters Inc.", "B1+"), True, 2),
+    (0.8, "poster", ("madagascar_orange", "Madagascar", "B1+"), True, 2),
+    (0.8, "poster", ("yesman_poster", "Yes Man", "B1+"), True, 2),
+    (0.8, "poster", ("scooby_green", "Scooby-Doo", "A2+"), True, 2),
+    (1.5, "films", ("scooby_van",), False, 2),
+    # 3. по 15 минут в день, 3-5 минут видео
+    (3.5, "rec", ("mu_bunkbed", 86.2, PLAYER2, None), False, 3),
+    (2.2, "rec", ("madagascar_orange", 53.6, GAPS, None), False, 3),
+    # «именно такой формат поможет заложить фундамент…»
+    (1.5, "full", ("mu_gate", (0, 0.6)), True, None),
+    (1.5, "still", ("yesman_poster", "yesman_jump"), False, None),
+    (1.5, "full", ("madagascar_beach", (0.6, 0)), True, None),
+    # «этот формат ты можешь попробовать на моём киномарафоне»
+    (3.8, "rec", ("madagascar_beach", 126.8, QUIZ, None), False, None),
+    (10.0, "cta", None, False, None),
 ]
 CTA_BG = ["mu_gate", "madagascar_beach", "scooby_green", "yesman_poster"]
 
@@ -318,7 +338,8 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
                        stdin=subprocess.PIPE)
 T = 0.0; hook_cache = {}
 HOOK_END = sum(s[0] for s in SEGS[:len(MONTAGE)])
-for si, (dur, kind, d, flash) in enumerate(SEGS):
+badge_start = {}
+for si, (dur, kind, d, flash, badge) in enumerate(SEGS):
     n = int(round(dur * FPS))
     if kind == "rec":
         frames, size = rec_frames(d[1], dur, d[2], d[3])
@@ -353,6 +374,9 @@ for si, (dur, kind, d, flash) in enumerate(SEGS):
             k = min(len(HOOK), int(t / 0.6 * len(HOOK)) + 1)
             if k not in hook_cache: hook_cache[k] = plaque(HOOK, k, 270)
             fr.alpha_composite(hook_cache[k])
+        if badge:
+            badge_start.setdefault(badge, t)
+            draw_badge(fr, badge, t - badge_start[badge])
         if flash and rel < 0.15:
             fr = Image.blend(fr, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.45 * (1 - rel / 0.15))
         enc.stdin.write(fr.convert("RGB").tobytes())
