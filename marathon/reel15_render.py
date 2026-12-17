@@ -1,5 +1,5 @@
 """Reel #15 backing video (talking head will be keyed in at the bottom).
-Hook: «Сколько лет ты уже хочешь смотреть фильмы в оригинале?»
+Hook: «Ты давно хочешь смотреть фильмы в оригинале. Вот что тебе на самом деле мешает»
 All visual content lives in the upper part of the frame (y 240..1080).
 
 Usage: python3 reel15_render.py <screen_recording.mov> <out.mp4>
@@ -284,10 +284,10 @@ PLAYER2 = (158, 214, 984, 552)
 GAPS = (120, 140, 940, 500)
 DICT = (566, 0, 618, 790)
 QUIZ = (158, 160, 984, 552)
-HOOK = "Сколько лет ты уже хочешь смотреть фильмы в оригинале?"
+HOOK = "Ты давно хочешь смотреть фильмы в оригинале. Вот что тебе на самом деле мешает"
 
 MONTAGE = ["mu_gate", "madagascar_beach", "monsters_door", "scooby_van",
-           "yesman_poster", "madagascar_zoo", "mu_bunkbed", "scooby_house"]
+           "yesman_poster", "madagascar_zoo", "mu_bunkbed", "scooby_house", "scooby_green"]
 SEGS = [
     # hook: fast poster montage, 0.4 s per poster
     *[(0.4, "full", (m, ((-1) ** i * 0.6, 0.4)), True) for i, m in enumerate(MONTAGE)],
@@ -350,7 +350,7 @@ for si, (dur, kind, d, flash) in enumerate(SEGS):
             cta(fr, rel)
         snow(fr, t)
         if t < HOOK_END:
-            k = min(len(HOOK), int(t / 0.45 * len(HOOK)) + 1)
+            k = min(len(HOOK), int(t / 0.6 * len(HOOK)) + 1)
             if k not in hook_cache: hook_cache[k] = plaque(HOOK, k, 270)
             fr.alpha_composite(hook_cache[k])
         if flash and rel < 0.15:
