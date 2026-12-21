@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e0c0a; --cream:#efe6d6; --orange:#e0621f; --rust:#b8431a;
+    --olive:#3b3f2d; --oxblood:#2a110c;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', system-ui, sans-serif;
+    --hand:'Caveat', cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--cream);font-family:var(--sans)}
+  /* film grain */
+  .slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+  .photo{position:absolute;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.8) sepia(.18) brightness(.95);display:block}
+  .photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+
+  .brush{display:inline-block;background:#f6f1e7;color:#141210;font-family:var(--hand);font-weight:600;padding:10px 26px 8px;
+    filter:url(#rough);line-height:1}
+
+  .topbar{position:absolute;top:56px;left:64px;right:64px;display:flex;justify-content:space-between;
+    font-size:21px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;opacity:.7}
+  .footer{position:absolute;bottom:54px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;
+    font-size:20px;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+
+  /* ---------- cover ---------- */
+  .cover{background:var(--ink)}
+  .cover .sun{position:absolute;width:600px;height:600px;border-radius:50%;left:390px;top:70px;
+    background:radial-gradient(circle at 50% 50%, #f08a3a 0%, var(--orange) 45%, var(--rust) 100%);
+    box-shadow:0 0 120px 20px rgba(224,98,31,.35)}
+  .cover .hero{left:300px;top:150px;width:480px;height:650px;border-radius:240px 240px 0 0}
+  .cover .hero img{object-position:50% 0%}
+  .cover .still{border:10px solid #f6f1e7;border-bottom-width:46px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .cover .s1{left:46px;top:470px;width:330px;height:300px;transform:rotate(-6deg)}
+  .cover .s1 img{object-position:30% 20%}
+  .cover .s2{left:720px;top:400px;width:310px;height:290px;transform:rotate(5deg)}
+  .cover .s2 img{object-position:35% 25%}
+  .cover .cap{position:absolute;bottom:-40px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:30px;color:#1a1714;font-weight:600}
+  .cover .tag1{position:absolute;left:420px;top:760px;font-size:40px;transform:rotate(-3deg);z-index:5}
+  .cover h1{position:absolute;left:64px;right:64px;top:868px;font-family:var(--serif);font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.01em}
+  .cover h1 em{color:var(--orange);font-style:italic;font-weight:500}
+  .cover .kicker{position:absolute;left:64px;top:1222px;font-size:24px;letter-spacing:.34em;text-transform:uppercase;color:var(--orange);font-weight:600}
+  .cover .swipe{position:absolute;right:64px;top:1216px;font-family:var(--serif);font-style:italic;font-size:36px;opacity:.75}
+  .cover .plate{position:absolute;top:56px;left:64px;font-family:var(--serif);font-size:26px;letter-spacing:.3em;opacity:.7}
+
+  /* ---------- rule slides ---------- */
+  .rule .ph{left:64px;right:64px;top:120px;height:540px}
+  .rule .quote{position:absolute;left:96px;top:612px;font-size:44px;z-index:5;transform:rotate(-1.5deg)}
+  .rule .num{position:absolute;right:64px;top:640px;font-family:var(--serif);font-style:italic;font-size:250px;line-height:1;color:var(--orange);opacity:.95}
+  .rule h2{position:absolute;left:64px;right:300px;top:722px;font-family:var(--serif);font-weight:600;font-size:82px;line-height:1}
+  .rule h2 em{font-style:italic;font-weight:500;color:var(--orange)}
+  .rule p.body{position:absolute;left:64px;right:80px;top:918px;font-size:30px;line-height:1.42;font-weight:400;opacity:.88}
+  .rule p.body b{font-weight:600;color:#fff}
+  .say{position:absolute;left:64px;right:64px;bottom:118px;border-top:1.5px solid rgba(239,230,214,.35);padding-top:26px}
+  .say .lbl{font-size:20px;letter-spacing:.32em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:12px}
+  .say .ph-text{font-family:var(--serif);font-style:italic;font-size:46px;line-height:1.15}
+  .say .ph-text span{opacity:.45;font-style:normal;margin:0 .25em}
+
+  .s-black{background:var(--ink)}
+  .s-olive{background:var(--olive)}
+  .s-ox{background:var(--oxblood)}
+
+  /* slide 5 – denser */
+  .s5 .ph{height:430px}
+  .s5 .quote{top:500px;font-size:38px}
+  .s5 .num{top:520px}
+  .s5 h2{top:600px;font-size:76px}
+  .s5 p.body{top:790px;font-size:28px}
+  .s5 .compliment{position:absolute;left:64px;right:64px;top:930px;background:var(--orange);color:#160d08;padding:34px 40px 36px;border-radius:4px}
+  .s5 .compliment .big{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.08;margin-bottom:14px}
+  .s5 .compliment .big i{font-weight:500}
+  .s5 .compliment p{font-size:26px;line-height:1.4}
+  .s5 .compliment p b{font-weight:700}
+
+  /* ---------- final ---------- */
+  .final{background:
+      radial-gradient(ellipse 60% 40% at 20% 15%, #ffb04a 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 85% 60%, #e9691b 0%, transparent 70%),
+      radial-gradient(ellipse 70% 40% at 30% 90%, #f7931e 0%, transparent 70%),
+      #f2841f; color:#1a120c}
+  .final .paint{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;filter:url(#strokes)}
+  .final h2{position:absolute;left:72px;right:72px;top:150px;font-family:var(--serif);font-weight:600;font-size:104px;line-height:.98}
+  .final h2 em{font-style:italic;font-weight:500}
+  .final .steps{position:absolute;left:72px;top:500px;display:flex;flex-direction:column;gap:26px}
+  .final .steps .brush{font-size:76px;width:max-content}
+  .final .steps .brush small{font-family:var(--sans);font-size:22px;font-weight:600;letter-spacing:.2em;opacity:.5;margin-right:18px;vertical-align:middle}
+  .final .cta{position:absolute;left:72px;right:72px;bottom:120px;font-size:32px;line-height:1.4;font-weight:500}
+  .final .cta b{font-weight:700}
+  .final .footer{color:#1a120c;opacity:.7}
+  .final .ygt{position:absolute;right:80px;top:1000px;font-size:34px;transform:rotate(-4deg)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="strokes"><feTurbulence type="fractalNoise" baseFrequency=".004 .06" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .85  0 0 0 0 .4  0 0 0 0 .05  0 0 0 1.1 -.2"/></filter>
+</svg>
+
+<!-- 1 COVER -->
+<section class="slide cover" id="s1">
+  <div class="plate">4 УРОКА</div>
+  <div class="sun"></div>
+  <div class="photo hero"><img src="img/d4_hero.jpg"></div>
+  <div class="photo still s1"><img src="img/a1.jpg"></div>
+  <div class="photo still s2"><img src="img/c1.jpg"></div>
+  <div class="brush tag1">what is chicken shop?</div>
+  <h1>Как говорить с&nbsp;иностранцами, когда <em>ничего не&nbsp;понимаешь</em></h1>
+  <div class="kicker">Учимся у Юры Борисова</div>
+  <div class="swipe">листай →</div>
+</section>
+
+<!-- 2 -->
+<section class="slide rule s-black" id="s2">
+  <div class="topbar"><span>Урок первый</span><span>2 / 6</span></div>
+  <div class="photo ph"><img src="img/a1.jpg" style="object-position:30% 30%"></div>
+  <div class="brush quote">“What is chicken shop? I don’t know.”</div>
+  <div class="num">I</div>
+  <h2>Не знаешь —<br><em>спроси</em></h2>
+  <p class="body">Юра не делает вид, что понял. Он просто спрашивает. <b>Притворяться хуже</b>: потом ответишь невпопад.</p>
+  <div class="say"><div class="lbl">Как сказать</div>
+    <div class="ph-text">What is…?<span>/</span>What does … mean?</div></div>
+</section>
+
+<!-- 3 -->
+<section class="slide rule s-olive" id="s3">
+  <div class="topbar"><span>Урок второй</span><span>3 / 6</span></div>
+  <div class="photo ph"><img src="img/b3.jpg" style="object-position:40% 35%"></div>
+  <div class="brush quote">“It’s rolled meat with vegetables…”</div>
+  <div class="num">II</div>
+  <h2>Нет слова —<br><em>опиши</em></h2>
+  <p class="body">Слова «шаурма» англичанин не знает. Юра объясняет, из чего она и как её делают, и собеседник догадывается сам. <b>Обходись словами, которые знаешь.</b></p>
+  <div class="say"><div class="lbl">Как сказать</div>
+    <div class="ph-text">It’s when you…<span>/</span>It’s a kind of…<span>/</span>It’s like…</div></div>
+</section>
+
+<!-- 4 -->
+<section class="slide rule s-ox" id="s4">
+  <div class="topbar"><span>Урок третий</span><span>4 / 6</span></div>
+  <div class="photo ph"><img src="img/c1.jpg" style="object-position:30% 30%"></div>
+  <div class="brush quote">“Throbbing?”</div>
+  <div class="num">III</div>
+  <h2>Не понял —<br><em>переспроси</em></h2>
+  <p class="body">Хватит одного слова с вопросительной интонацией. <b>Сложная фраза не нужна</b>, а тебе уже объясняют.</p>
+  <div class="say"><div class="lbl">Как сказать</div>
+    <div class="ph-text">Sorry?<span>/</span>слово + ?<span>/</span>Could you say it again?</div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide rule s-black s5" id="s5">
+  <div class="topbar"><span>Урок четвёртый</span><span>5 / 6</span></div>
+  <div class="photo ph"><img src="img/d2.jpg" style="object-position:40% 30%"></div>
+  <div class="brush quote">“I translate in my head… 200% of energy”</div>
+  <div class="num">IV</div>
+  <h2>Не бойся и <em>принимай комплименты</em></h2>
+  <p class="body">Знакомо? Переводить в голове тяжело всем, и это нормально.</p>
+  <div class="compliment">
+    <div class="big">Какой бы ни был уровень, тебе скажут: <i>«Your English is great!»</i></div>
+    <p>Иностранец подстроится, будет говорить проще и поможет. Не спорь и не оправдывайся. <b>Скажи «Thank you!» и говори дальше.</b></p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide final" id="s6">
+  <div class="paint" style="background:#fff"></div>
+  <div class="topbar" style="color:#1a120c"><span>Итог</span><span>6 / 6</span></div>
+  <h2>Чтобы говорить, <em>идеальный английский не&nbsp;нужен</em></h2>
+  <div class="steps">
+    <div class="brush"><small>I</small>спроси</div>
+    <div class="brush"><small>II</small>опиши</div>
+    <div class="brush"><small>III</small>переспроси</div>
+    <div class="brush"><small>IV</small>не бойся</div>
+  </div>
+  <div class="brush ygt">you got this</div>
+  <div class="cta"><b>Сохрани</b>, чтобы не забыть.<br>Какой совет тебе нужнее? Пиши в комментариях ↓</div>
+</section>
+</body>
+</html>
