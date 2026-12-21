@@ -71,6 +71,25 @@
   .s5 .compliment p{font-size:28px;line-height:1.4}
   .s5 .compliment p b{font-weight:700}
 
+  /* ---------- bridge (6) ---------- */
+  .bridge{background:var(--ink)}
+  .bridge .ph{left:64px;right:64px;top:120px;height:540px}
+  .bridge h2{position:absolute;left:64px;right:64px;top:716px;font-family:var(--serif);font-weight:600;font-size:84px;line-height:1}
+  .bridge h2 em{font-style:italic;font-weight:500;color:var(--orange)}
+  .bridge p.body{position:absolute;left:64px;right:80px;top:950px;font-size:31px;line-height:1.42;opacity:.88}
+  .bridge p.body b{font-weight:600;color:#fff}
+  .bridge .swipe{position:absolute;right:64px;bottom:52px;font-size:19px;letter-spacing:.14em;opacity:.6}
+
+  /* ---------- invite (7) ---------- */
+  .invite{background:#ece7dc;color:#1a120c}
+  .invite .topbar{color:#1a120c}
+  .invite h2{position:absolute;left:64px;right:64px;top:118px;font-family:var(--serif);font-weight:600;font-size:88px;line-height:1}
+  .invite h2 em{font-style:italic;font-weight:500;color:var(--rust)}
+  .invite .ticket{position:absolute;left:170px;width:740px;top:318px;
+    -webkit-mask-image:radial-gradient(ellipse 58% 56% at 50% 50%, #000 72%, transparent 98%);mask-image:radial-gradient(ellipse 58% 56% at 50% 50%, #000 72%, transparent 98%)}
+  .invite .cta{position:absolute;left:64px;right:64px;bottom:70px;text-align:center;font-size:34px;line-height:1.35;font-weight:500}
+  .invite .cta b{font-weight:700;color:var(--rust)}
+
   /* ---------- final ---------- */
   .final{background:
       radial-gradient(ellipse 60% 40% at 20% 15%, #ffb04a 0%, transparent 70%),
@@ -108,7 +127,7 @@
 
 <!-- 2 -->
 <section class="slide rule s-black" id="s2">
-  <div class="topbar"><span>Урок первый</span><span>2 / 6</span></div>
+  <div class="topbar"><span>Урок первый</span><span>2 / 7</span></div>
   <div class="photo ph"><img src="img/a1.jpg" style="object-position:30% 30%"></div>
   <div class="brush quote">“What is chicken shop? I don’t know.”</div>
   <div class="num">1</div>
@@ -120,7 +139,7 @@
 
 <!-- 3 -->
 <section class="slide rule s-olive" id="s3">
-  <div class="topbar"><span>Урок второй</span><span>3 / 6</span></div>
+  <div class="topbar"><span>Урок второй</span><span>3 / 7</span></div>
   <div class="photo ph"><img src="img/b3.jpg" style="object-position:40% 35%"></div>
   <div class="brush quote">“It’s rolled meat with vegetables…”</div>
   <div class="num">2</div>
@@ -132,7 +151,7 @@
 
 <!-- 4 -->
 <section class="slide rule s-ox" id="s4">
-  <div class="topbar"><span>Урок третий</span><span>4 / 6</span></div>
+  <div class="topbar"><span>Урок третий</span><span>4 / 7</span></div>
   <div class="photo ph"><img src="img/c1.jpg" style="object-position:30% 30%"></div>
   <div class="brush quote">“Heartthrob?”</div>
   <div class="num">3</div>
@@ -144,7 +163,7 @@
 
 <!-- 5 -->
 <section class="slide rule s-brown s5" id="s5">
-  <div class="topbar"><span>Урок четвёртый</span><span>5 / 6</span></div>
+  <div class="topbar"><span>Урок четвёртый</span><span>5 / 7</span></div>
   <div class="photo ph"><img src="img/d2.jpg" style="object-position:40% 30%"></div>
   <div class="brush quote">“I translate in my head… 200% of energy”</div>
   <div class="num">4</div>
@@ -157,18 +176,20 @@
 </section>
 
 <!-- 6 -->
-<section class="slide final" id="s6">
-  <div class="paint" style="background:#fff"></div>
-  <div class="topbar" style="color:#1a120c"><span>Итог</span><span>6 / 6</span></div>
-  <h2>Чтобы говорить, <em>идеальный английский не&nbsp;нужен</em></h2>
-  <div class="can">Ты можешь:</div>
-  <div class="steps">
-    <div class="brush"><small>1</small>попросить объяснить</div>
-    <div class="brush"><small>2</small>описать своими словами</div>
-    <div class="brush"><small>3</small>переспросить</div>
-  </div>
-  <div class="brush ygt">you got this</div>
-  <div class="cta"><b>Сохрани</b>, чтобы не забыть.</div>
+<section class="slide bridge" id="s6">
+  <div class="topbar"><span>Киномарафон · 26.12 — 16.01</span><span>6 / 7</span></div>
+  <div class="photo ph"><img src="img/d1.jpg" style="object-position:30% 30%"></div>
+  <h2>Заметили, как хорошо Юра <em>понимает на&nbsp;слух</em>?</h2>
+  <p class="body">Это отдельный навык, и его можно натренировать. <b>Первый шаг к пониманию быстрой речи носителя — смотреть любимые фильмы на английском и работать с ними.</b></p>
+  <div class="swipe">листай →</div>
+</section>
+
+<!-- 7 -->
+<section class="slide invite" id="s7">
+  <div class="topbar"><span>Киномарафон</span><span>7 / 7</span></div>
+  <h2>Приглашаю на&nbsp;<em>киномарафон</em></h2>
+  <img class="ticket" src="img/ticket.png">
+  <div class="cta">Напиши <b>«ФИЛЬМ»</b> в директ —<br>я расскажу подробнее</div>
 </section>
 </body>
 </html>
