@@ -20,8 +20,8 @@
   .photo{position:absolute;overflow:hidden;z-index:60}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
 
-  .brush{display:inline-block;background:#f6f1e7;color:#141210;font-family:var(--hand);font-weight:600;padding:10px 26px 8px;
-    filter:url(#rough);line-height:1}
+  .brush{display:inline-block;position:relative;isolation:isolate;color:#141210;font-family:var(--sans);font-weight:500;padding:14px 28px 15px;line-height:1.15}
+  .brush::before{content:"";position:absolute;inset:0;background:#f6f1e7;filter:url(#rough);z-index:-1}
 
   .topbar{position:absolute;top:56px;left:64px;right:64px;display:flex;justify-content:space-between;
     font-size:21px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;opacity:.7}
@@ -43,7 +43,7 @@
   .cover::after{opacity:.32}
   /* ---------- rule slides ---------- */
   .rule .ph{left:64px;right:64px;top:120px;height:540px}
-  .rule .quote{position:absolute;left:96px;top:612px;font-size:44px;z-index:70;transform:rotate(-1.5deg)}
+  .rule .quote{position:absolute;left:96px;top:606px;font-size:34px;z-index:70;transform:rotate(-1.5deg)}
   .rule .num{position:absolute;right:64px;top:640px;font-family:var(--serif);font-style:italic;font-size:250px;line-height:1;color:var(--orange);opacity:.95}
   .rule h2{position:absolute;left:64px;right:300px;top:722px;font-family:var(--serif);font-weight:600;font-size:82px;line-height:1}
   .rule h2 em{font-style:italic;font-weight:500;color:var(--orange)}
@@ -57,17 +57,18 @@
   .s-black{background:var(--ink)}
   .s-olive{background:var(--olive)}
   .s-ox{background:var(--oxblood)}
+  .s-brown{background:#4e2a1a}
 
   /* slide 5 – denser */
-  .s5 .ph{height:430px}
-  .s5 .quote{top:500px;font-size:38px}
-  .s5 .num{top:520px}
-  .s5 h2{top:600px;font-size:76px}
-  .s5 p.body{top:790px;font-size:28px}
-  .s5 .compliment{position:absolute;left:64px;right:64px;top:930px;background:var(--orange);color:#160d08;padding:34px 40px 36px;border-radius:4px}
-  .s5 .compliment .big{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.08;margin-bottom:14px}
+  .s5 .ph{height:400px}
+  .s5 .quote{top:466px;font-size:32px}
+  .s5 .num{top:500px}
+  .s5 h2{top:560px;font-size:74px;right:220px}
+  .s5 p.body{top:765px;font-size:28px}
+  .s5 .compliment{position:absolute;left:64px;right:64px;top:975px;background:var(--orange);color:#160d08;padding:34px 40px 36px;border-radius:4px}
+  .s5 .compliment .big{font-family:var(--serif);font-weight:600;font-size:48px;line-height:1.08;margin-bottom:14px}
   .s5 .compliment .big i{font-weight:500}
-  .s5 .compliment p{font-size:26px;line-height:1.4}
+  .s5 .compliment p{font-size:28px;line-height:1.4}
   .s5 .compliment p b{font-weight:700}
 
   /* ---------- final ---------- */
@@ -79,13 +80,14 @@
   .final .paint{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;filter:url(#strokes)}
   .final h2{position:absolute;left:72px;right:72px;top:150px;font-family:var(--serif);font-weight:600;font-size:104px;line-height:.98}
   .final h2 em{font-style:italic;font-weight:500}
-  .final .steps{position:absolute;left:72px;top:500px;display:flex;flex-direction:column;gap:26px}
-  .final .steps .brush{font-size:76px;width:max-content}
-  .final .steps .brush small{font-family:var(--sans);font-size:22px;font-weight:600;letter-spacing:.2em;opacity:.5;margin-right:18px;vertical-align:middle}
+  .final .can{position:absolute;left:72px;top:520px;font-family:var(--serif);font-style:italic;font-size:48px}
+  .final .steps{position:absolute;left:72px;top:610px;display:flex;flex-direction:column;gap:24px}
+  .final .steps .brush{font-size:46px;width:max-content}
+  .final .steps .brush small{font-size:30px;font-weight:600;color:var(--rust);margin-right:18px}
   .final .cta{position:absolute;left:72px;right:72px;bottom:120px;font-size:32px;line-height:1.4;font-weight:500}
   .final .cta b{font-weight:700}
   .final .footer{color:#1a120c;opacity:.7}
-  .final .ygt{position:absolute;right:80px;top:1000px;font-size:34px;transform:rotate(-4deg)}
+  .final .ygt{position:absolute;right:80px;top:1010px;font-size:30px;transform:rotate(-4deg)}
 </style>
 </head>
 <body>
@@ -109,9 +111,9 @@
   <div class="topbar"><span>Урок первый</span><span>2 / 6</span></div>
   <div class="photo ph"><img src="img/a1.jpg" style="object-position:30% 30%"></div>
   <div class="brush quote">“What is chicken shop? I don’t know.”</div>
-  <div class="num">I</div>
+  <div class="num">1</div>
   <h2>Не знаешь —<br><em>спроси</em></h2>
-  <p class="body">Юра не делает вид, что понял. Он просто спрашивает. <b>Притворяться хуже</b>: потом ответишь невпопад.</p>
+  <p class="body">Юра не делает вид, что понял. <b>Он просто спрашивает.</b></p>
   <div class="say"><div class="lbl">Как сказать</div>
     <div class="ph-text">What is…?<span>/</span>What does … mean?</div></div>
 </section>
@@ -121,9 +123,9 @@
   <div class="topbar"><span>Урок второй</span><span>3 / 6</span></div>
   <div class="photo ph"><img src="img/b3.jpg" style="object-position:40% 35%"></div>
   <div class="brush quote">“It’s rolled meat with vegetables…”</div>
-  <div class="num">II</div>
+  <div class="num">2</div>
   <h2>Нет слова —<br><em>опиши</em></h2>
-  <p class="body">Слова «шаурма» англичанин не знает. Юра объясняет, из чего она и как её делают, и собеседник догадывается сам. <b>Обходись словами, которые знаешь.</b></p>
+  <p class="body">Если не знаешь, как сказать по-английски, можно описать. Юра объясняет, из чего шаурма и как её делают, и собеседник догадывается сам. <b>Обходись словами, которые знаешь.</b></p>
   <div class="say"><div class="lbl">Как сказать</div>
     <div class="ph-text">It’s when you…<span>/</span>It’s a kind of…<span>/</span>It’s like…</div></div>
 </section>
@@ -133,24 +135,24 @@
   <div class="topbar"><span>Урок третий</span><span>4 / 6</span></div>
   <div class="photo ph"><img src="img/c1.jpg" style="object-position:30% 30%"></div>
   <div class="brush quote">“Throbbing?”</div>
-  <div class="num">III</div>
+  <div class="num">3</div>
   <h2>Не понял —<br><em>переспроси</em></h2>
-  <p class="body">Хватит одного слова с вопросительной интонацией. <b>Сложная фраза не нужна</b>, а тебе уже объясняют.</p>
+  <p class="body">Хватит одного слова с вопросительной интонацией. <b>Сложная фраза не нужна.</b></p>
   <div class="say"><div class="lbl">Как сказать</div>
     <div class="ph-text">Sorry?<span>/</span>слово + ?<span>/</span>Could you say it again?</div></div>
 </section>
 
 <!-- 5 -->
-<section class="slide rule s-black s5" id="s5">
+<section class="slide rule s-brown s5" id="s5">
   <div class="topbar"><span>Урок четвёртый</span><span>5 / 6</span></div>
   <div class="photo ph"><img src="img/d2.jpg" style="object-position:40% 30%"></div>
   <div class="brush quote">“I translate in my head… 200% of energy”</div>
-  <div class="num">IV</div>
-  <h2>Не бойся и <em>принимай комплименты</em></h2>
-  <p class="body">Знакомо? Переводить в голове тяжело всем, и это нормально.</p>
+  <div class="num">4</div>
+  <h2>Будь готов <em>принимать комплименты</em></h2>
+  <p class="body">Знакомо? Переводить в голове тяжело всем, и это нормально. Скорее всего, сейчас ты понимаешь Юру Борисова на все 100%: это правда очень энергозатратно. Но плюс в том, что…</p>
   <div class="compliment">
     <div class="big">Какой бы ни был уровень, тебе скажут: <i>«Your English is great!»</i></div>
-    <p>Иностранец подстроится, будет говорить проще и поможет. Не спорь и не оправдывайся. <b>Скажи «Thank you!» и говори дальше.</b></p>
+    <p>Native подстроится, будет говорить проще и поможет.</p>
   </div>
 </section>
 
@@ -159,14 +161,14 @@
   <div class="paint" style="background:#fff"></div>
   <div class="topbar" style="color:#1a120c"><span>Итог</span><span>6 / 6</span></div>
   <h2>Чтобы говорить, <em>идеальный английский не&nbsp;нужен</em></h2>
+  <div class="can">Ты можешь:</div>
   <div class="steps">
-    <div class="brush"><small>I</small>спроси</div>
-    <div class="brush"><small>II</small>опиши</div>
-    <div class="brush"><small>III</small>переспроси</div>
-    <div class="brush"><small>IV</small>не бойся</div>
+    <div class="brush"><small>1</small>попросить объяснить</div>
+    <div class="brush"><small>2</small>описать своими словами</div>
+    <div class="brush"><small>3</small>переспросить</div>
   </div>
   <div class="brush ygt">you got this</div>
-  <div class="cta"><b>Сохрани</b>, чтобы не забыть.<br>Какой совет тебе нужнее? Пиши в комментариях ↓</div>
+  <div class="cta"><b>Сохрани</b>, чтобы не забыть.</div>
 </section>
 </body>
 </html>
